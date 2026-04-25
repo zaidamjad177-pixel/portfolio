@@ -6,94 +6,156 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   font-family:Arial,sans-serif;
-  background:#050816;
+  background:#020617;
   color:white;
 }
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:100;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(2,6,23,.75);
+  backdrop-filter:blur(15px);
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:#ffd400;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:bold;
+}
+
+/* HERO */
 .hero{
-  min-height:85vh;
+  min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:70px 20px;
+  padding:100px 20px 60px;
   background:
     radial-gradient(circle at top left,rgba(255,212,0,.35),transparent 30%),
     radial-gradient(circle at bottom right,rgba(37,211,102,.25),transparent 30%),
-    linear-gradient(135deg,#020617,#111827,#3b0764);
+    linear-gradient(135deg,#020617,#0f172a,#3b0764);
 }
 .hero-box{
   max-width:900px;
-  padding:40px;
+  padding:45px;
   border-radius:35px;
   background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 30px 90px rgba(0,0,0,.5);
+  box-shadow:0 35px 90px rgba(0,0,0,.55);
 }
-.tagline{
+.tag{
   display:inline-block;
   padding:10px 20px;
-  background:rgba(255,212,0,.16);
+  background:rgba(255,212,0,.18);
   color:#ffd400;
   border-radius:50px;
   font-weight:bold;
-  margin-bottom:18px;
+  margin-bottom:20px;
 }
 .hero h1{
-  font-size:58px;
+  font-size:62px;
   line-height:1.05;
-  margin-bottom:18px;
 }
 .hero span{
   color:#ffd400;
-  text-shadow:0 0 25px rgba(255,212,0,.5);
+  text-shadow:0 0 25px rgba(255,212,0,.55);
 }
 .hero p{
   max-width:720px;
-  margin:auto;
+  margin:20px auto;
+  color:#d1d5db;
   font-size:19px;
   line-height:1.7;
-  color:#d1d5db;
 }
 .btn{
   display:inline-block;
-  margin-top:28px;
-  padding:16px 30px;
+  margin:12px;
+  padding:15px 30px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+.btn-main{
   background:#25D366;
   color:white;
-  text-decoration:none;
-  border-radius:50px;
-  font-weight:bold;
   box-shadow:0 12px 35px rgba(37,211,102,.35);
 }
+.btn-dark{
+  background:rgba(255,255,255,.12);
+  color:white;
+  border:1px solid rgba(255,255,255,.2);
+}
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  padding:40px;
+}
+.stat{
+  text-align:center;
+  padding:25px;
+  background:#111827;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.12);
+}
+.stat h2{
+  color:#ffd400;
+  font-size:36px;
+}
+
+/* SECTIONS */
 section{
-  padding:65px 30px;
+  padding:70px 35px;
 }
 .title{
   text-align:center;
   margin-bottom:40px;
 }
 .title h2{
-  font-size:42px;
+  font-size:45px;
   color:#ffd400;
 }
 .title p{
   color:#cbd5e1;
   margin-top:10px;
 }
+
+/* GALLERY */
 .gallery{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:25px;
+  gap:26px;
 }
 .card{
   position:relative;
   overflow:hidden;
-  border-radius:22px;
+  border-radius:24px;
   background:#111827;
-  box-shadow:0 20px 45px rgba(0,0,0,.45);
-  border:1px solid rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 22px 55px rgba(0,0,0,.45);
+  cursor:pointer;
   transition:.35s;
 }
 .card:hover{
@@ -101,68 +163,94 @@ section{
 }
 .card img{
   width:100%;
-  display:block;
   aspect-ratio:16/9;
   object-fit:cover;
-  transition:.4s;
+  display:block;
+  transition:.45s;
 }
 .card:hover img{
-  transform:scale(1.08);
-  filter:brightness(.65);
+  transform:scale(1.1);
+  filter:brightness(.58);
 }
 .card h3{
   position:absolute;
   bottom:0;
   width:100%;
-  padding:35px 18px 16px;
-  background:linear-gradient(transparent,rgba(0,0,0,.9));
+  padding:40px 18px 18px;
+  background:linear-gradient(transparent,rgba(0,0,0,.95));
   color:#ffd400;
-  font-size:20px;
+  font-size:21px;
 }
+
+/* SERVICES */
 .services{
   display:grid;
   grid-template-columns:repeat(4,1fr);
-  gap:20px;
+  gap:22px;
 }
 .service{
+  padding:28px;
   background:rgba(255,255,255,.08);
   border:1px solid rgba(255,255,255,.14);
-  padding:25px;
-  border-radius:22px;
+  border-radius:24px;
   text-align:center;
+  transition:.3s;
+}
+.service:hover{
+  transform:translateY(-8px);
 }
 .service h3{
   color:#ffd400;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 .service p{
   color:#cbd5e1;
   line-height:1.6;
 }
+
+/* CONTACT */
 .contact{
-  text-align:center;
-  max-width:750px;
+  max-width:800px;
   margin:auto;
-  background:rgba(255,255,255,.08);
-  padding:40px;
-  border-radius:28px;
-  border:1px solid rgba(255,255,255,.15);
+  text-align:center;
+  padding:45px;
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,212,0,.12),rgba(37,211,102,.12));
+  border:1px solid rgba(255,255,255,.18);
 }
 .contact h2{
   color:#ffd400;
-  font-size:38px;
+  font-size:42px;
 }
 .contact p{
-  margin-top:15px;
-  color:#cbd5e1;
+  color:#d1d5db;
+  margin:18px auto;
   line-height:1.7;
 }
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.92);
+  z-index:999;
+  align-items:center;
+  justify-content:center;
+}
+.lightbox img{
+  max-width:92%;
+  max-height:88%;
+  border-radius:16px;
+}
+
+/* WHATSAPP */
 .whatsapp{
   position:fixed;
   right:22px;
   bottom:22px;
-  width:62px;
-  height:62px;
+  width:65px;
+  height:65px;
   background:#25D366;
   color:white;
   border-radius:50%;
@@ -171,106 +259,146 @@ section{
   justify-content:center;
   text-decoration:none;
   font-size:30px;
-  box-shadow:0 15px 35px rgba(37,211,102,.4);
+  box-shadow:0 15px 40px rgba(37,211,102,.45);
+  z-index:200;
+  animation:pulse 1.8s infinite;
 }
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
 footer{
   text-align:center;
-  padding:25px;
-  color:#94a3b8;
+  padding:28px;
   background:#020617;
+  color:#94a3b8;
 }
+
+/* MOBILE */
 @media(max-width:900px){
-  .gallery,.services{grid-template-columns:1fr 1fr}
+  .gallery,.services,.stats{grid-template-columns:1fr 1fr}
   .hero h1{font-size:42px}
+  nav{padding:15px 18px}
 }
 @media(max-width:600px){
-  .gallery,.services{grid-template-columns:1fr}
+  .gallery,.services,.stats{grid-template-columns:1fr}
   .hero h1{font-size:34px}
-  .hero-box{padding:25px}
+  .hero-box{padding:28px}
+  nav a{display:none}
 }
 </style>
 </head>
 
 <body>
 
+<nav>
+  <div class="logo">ThumbnailPro</div>
+  <div>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="hero-box">
-    <p class="tagline">🔥 High CTR YouTube Thumbnails</p>
-    <h1>Professional <span>Thumbnail Designer</span></h1>
+    <p class="tag">🔥 High CTR YouTube Thumbnail Designer</p>
+    <h1>Make Your Videos <span>Impossible To Ignore</span></h1>
     <p>
       I am a professional thumbnail designer with 2 years of experience.
-      I create bold, attractive and clickable thumbnails for YouTube creators,
-      vloggers, brands and businesses.
+      I create bold, attractive, clickable and high-converting thumbnails
+      for YouTube creators, vloggers, brands and businesses.
     </p>
-    <a class="btn" href="https://wa.me/923126148739" target="_blank">💬 Hire Me on WhatsApp</a>
+    <a class="btn btn-main" href="https://wa.me/923126148739" target="_blank">💬 Hire Me on WhatsApp</a>
+    <a class="btn btn-dark" href="#portfolio">View Portfolio</a>
   </div>
 </header>
 
-<section>
+<div class="stats">
+  <div class="stat"><h2>2+</h2><p>Years Experience</p></div>
+  <div class="stat"><h2>100+</h2><p>Creative Designs</p></div>
+  <div class="stat"><h2>HD</h2><p>Quality Work</p></div>
+  <div class="stat"><h2>Fast</h2><p>Delivery</p></div>
+</div>
+
+<section id="portfolio">
   <div class="title">
     <h2>My Portfolio</h2>
-    <p>Some of my best thumbnail designs</p>
+    <p>Click any thumbnail to preview in full screen</p>
   </div>
 
   <div class="gallery">
-
-    <div class="card"><img src="2barat.png"><h3>Barat Day</h3></div>
-    <div class="card"><img src="3w (1).png"><h3>AI Jobs Thumbnail</h3></div>
-    <div class="card"><img src="3w.png"><h3>Will AI Take Jobs?</h3></div>
-    <div class="card"><img src="aoun.png"><h3>Internet Speed Problem</h3></div>
-    <div class="card"><img src="baba 21.png"><h3>Mujhy Dost Kar Do</h3></div>
-    <div class="card"><img src="baba op larai.png"><h3>Family Vlog Thumbnail</h3></div>
-    <div class="card"><img src="buder.png"><h3>Cheap vs Expensive</h3></div>
-    <div class="card"><img src="rebon.png"><h3>Birthday Gifts</h3></div>
-    <div class="card"><img src="WhatsApp Image 2024-11-24 at 12.08.31 PM.png"><h3>Fake Egg Prank</h3></div>
-    <div class="card"><img src="WhatsApp Image 2026-04-25 at 1.32.44 PM.jpeg"><h3>Dream Car Thumbnail</h3></div>
-   
-
+    <div class="card" onclick="openImg(this)"><img src="2barat.png"><h3>Barat Day Thumbnail</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="3w (1).png"><h3>AI Jobs Thumbnail</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="3w.png"><h3>Will AI Take Jobs?</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="aoun.png"><h3>Internet Speed Problem</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="baba 21.png"><h3>Funny Vlog Thumbnail</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="baba op larai.png"><h3>Family Vlog Thumbnail</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="buder.png"><h3>Cheap vs Expensive</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="rebon.png"><h3>Birthday Gifts</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="WhatsApp Image 2024-11-24 at 12.08.31 PM.png"><h3>Fake Egg Prank</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="WhatsApp Image 2026-04-25 at 1.32.44 PM.jpeg"><h3>Dream Car Thumbnail</h3></div>
+    <div class="card" onclick="openImg(this)"><img src="1.png"><h3>Wedding Shoe Collection</h3></div>
   </div>
 </section>
 
-<section>
+<section id="services">
   <div class="title">
     <h2>My Services</h2>
-    <p>What I can design for you</p>
+    <p>Professional design services for YouTube creators</p>
   </div>
 
   <div class="services">
     <div class="service">
-      <h3>YouTube Thumbnails</h3>
-      <p>Attractive thumbnails for vlogs, tech, pranks, food and wedding videos.</p>
+      <h3>🎯 YouTube Thumbnails</h3>
+      <p>Clickable thumbnails for vlogs, tech, pranks, food, travel and wedding content.</p>
     </div>
     <div class="service">
-      <h3>Photo Cutout</h3>
-      <p>Clean subject cutout, background blur and professional finishing.</p>
+      <h3>✂️ Photo Cutout</h3>
+      <p>Clean subject cutouts, background blur, lighting adjustment and premium finishing.</p>
     </div>
     <div class="service">
-      <h3>Bold Text Design</h3>
-      <p>Readable, colorful and attention-grabbing text styling.</p>
+      <h3>🔥 Bold Text Design</h3>
+      <p>Big readable text with shadows, glow, contrast and attention-grabbing style.</p>
     </div>
     <div class="service">
-      <h3>Fast Delivery</h3>
-      <p>Quick delivery with professional quality and clean layout.</p>
+      <h3>⚡ Fast Delivery</h3>
+      <p>Quick turnaround with professional quality and clean layout.</p>
     </div>
   </div>
 </section>
 
-<section>
+<section id="contact">
   <div class="contact">
-    <h2>Let’s Work Together</h2>
+    <h2>Let’s Create Your Next Viral Thumbnail</h2>
     <p>
-      Need attractive thumbnails for your YouTube channel?
-      Contact me on WhatsApp and let’s create designs that grab attention.
+      Need thumbnails that grab attention and make people click?
+      Message me on WhatsApp and let’s create professional designs for your channel.
     </p>
-    <a class="btn" href="https://wa.me/923126148739" target="_blank">Message on WhatsApp</a>
+    <a class="btn btn-main" href="https://wa.me/923126148739" target="_blank">💬 Message on WhatsApp</a>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" onclick="closeImg()">
+  <img id="lightbox-img">
+</div>
 
 <a class="whatsapp" href="https://wa.me/923126148739" target="_blank">💬</a>
 
 <footer>
   © 2026 Professional Thumbnail Designer | WhatsApp: +92 312 6148739
 </footer>
+
+<script>
+function openImg(card){
+  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightbox-img").src=card.querySelector("img").src;
+}
+function closeImg(){
+  document.getElementById("lightbox").style.display="none";
+}
+</script>
 
 </body>
 </html>
